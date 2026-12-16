@@ -272,10 +272,6 @@ func (m *matrixObject) solve(accepter SolutionAccepter) bool {
 // capacity ends where the row does, so an append to one row reallocates it
 // instead of overwriting the next.
 func (m *matrixObject) getExactCover() [][]int {
-	n := len(m.partialSolution)
-	if n == 0 {
-		return [][]int{}
-	}
 	total := 0
 	for _, do := range m.partialSolution {
 		rowStart := do.rowStart
@@ -284,7 +280,7 @@ func (m *matrixObject) getExactCover() [][]int {
 			total++
 		}
 	}
-	ec := make([][]int, n)
+	ec := make([][]int, len(m.partialSolution))
 	buf := make([]int, total)
 	off := 0
 	for i, do := range m.partialSolution {
