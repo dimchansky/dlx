@@ -583,22 +583,24 @@ func assertPanicsWith(t *testing.T, want string, f func()) {
 
 // snapshot records every link of a matrix, and the sizes of its columns.
 type snapshot struct {
+	cols            []columnObject
 	nodes           []dataObject
-	sizes           []int
 	partialSolution int
 }
 
 func takeSnapshot(t *testing.T, m *matrixObject) snapshot {
 	t.Helper()
 
-	s := snapshot{partialSolution: len(m.partialSolution)}
+	s := snapshot{
+		cols:            append([]columnObject(nil), m.columns...),
+		partialSolution: len(m.partialSolution),
+	}
 	limit := len(m.columns)
 	for i := range m.columns {
 		limit += m.columns[i].size
 	}
 	for i := range m.columns {
 		column := &m.columns[i]
-		s.sizes = append(s.sizes, column.size)
 		s.nodes = append(s.nodes, column.dataObject)
 		for n := column.down; n != &column.dataObject; n = n.down {
 			if len(s.nodes) > limit {
@@ -611,16 +613,16 @@ func takeSnapshot(t *testing.T, m *matrixObject) snapshot {
 }
 
 func (s snapshot) equal(other snapshot) bool {
-	if s.partialSolution != other.partialSolution || len(s.nodes) != len(other.nodes) {
+	if s.partialSolution != other.partialSolution || len(s.cols) != len(other.cols) || len(s.nodes) != len(other.nodes) {
 		return false
 	}
-	for i := range s.nodes {
-		if s.nodes[i] != other.nodes[i] {
+	for i := range s.cols {
+		if s.cols[i] != other.cols[i] {
 			return false
 		}
 	}
-	for i := range s.sizes {
-		if s.sizes[i] != other.sizes[i] {
+	for i := range s.nodes {
+		if s.nodes[i] != other.nodes[i] {
 			return false
 		}
 	}
