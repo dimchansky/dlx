@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="872" height="258" viewBox="0 0 872 258"
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="309" viewBox="0 0 872 309"
      role="img" aria-labelledby="title description">
   <title id="title">One pin per engineer</title>
   <desc id="description">With the Colonia engineers locked, only Lori Jameson can pin either of the
     two grade 4 blueprints. Lower the Lightweight Life Support goal to grade 3 and Bill Turner can
-    pin it, leaving Lori free to pin grade 4 Scoop Rate Enhanced for the Fuel Scoop.</desc>
+    pin it, leaving Lori free to pin grade 4 Scoop Rate Enhanced for the Fuel Scoop.
+    One visit to Lori covers both G4 upgrades. With the two revised pins ready, both are remote.</desc>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; fill: #f0f6ff; font-size: 15px; font-weight: 700 }
     .headline { font-size: 20px }
@@ -20,7 +21,7 @@
     .line { fill: none; stroke-width: 2.5 }
   </style>
 
-  <rect width="872" height="258" rx="14" fill="#0d1929"/>
+  <rect width="872" height="309" rx="14" fill="#0d1929"/>
   <path d="M20 50h832M436 66v172" stroke="#30455b"/>
   <g fill="none" stroke="#86c8f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M23 16h14M26 16v8l-5 5h18l-5-5v-8M30 29v8"/>
@@ -93,4 +94,8 @@
     <text x="279" y="204">Lori Jameson</text>
     <text x="279" y="225" class="detail teal">Up to G4</text>
   </g>
+  <rect x="20" y="255" width="396" height="36" rx="7" fill="#2b2525"/>
+  <text x="218" y="278" text-anchor="middle" class="amber">One visit to Lori covers both G4 jobs</text>
+  <rect x="456" y="255" width="396" height="36" rx="7" fill="#102f35"/>
+  <text x="654" y="278" text-anchor="middle" class="teal">With both pins set, both jobs are remote</text>
 </svg>

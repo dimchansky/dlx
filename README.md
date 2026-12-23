@@ -51,7 +51,7 @@ Each one is a small command with a README that explains how the problem maps to 
 
 | Example | Problem | What it teaches |
 |---------|---------|-----------------|
-| [eliteengineering](examples/eliteengineering) | Choose blueprint pins for one ship or a fleet in Elite Dangerous. | How matching selects compatible requests, DLX enumerates assignments, and a callback ranks them by shared unlock costs. |
+| [eliteengineering](examples/eliteengineering) | Plan blueprint pins, attainable grades, unlocks and workshop visits for an Elite Dangerous ship or fleet. | Matching selects compatible requests and DLX enumerates pin assignments. Minimum hitting sets handle shared workshops and experimental effects. |
 | [crew](examples/crew) | Choose crew pairings so that each flight is flown exactly once, at the lowest cost. | Ranking by cost outside dlx, and handling rows with equal columns. |
 | [instrselect](examples/instrselect) | Choose machine instructions for an expression by covering its tree with tiles. | Ranking by cost outside dlx, why the tiles join up with no extra rule, and when dynamic programming is the better tool. |
 | [perfecthash](examples/perfecthash) | Find a rule that gives each of Go's 25 keywords its own box in a table of exactly 25 boxes, known as a minimal perfect hash. | Two kinds of column, and why a minimal table needs no slack rows: every slot must be used. |

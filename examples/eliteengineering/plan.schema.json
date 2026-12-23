@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Elite Dangerous ship blueprint pinning plan",
+  "title": "Elite Dangerous ship engineering plan",
   "type": "object",
   "additionalProperties": false,
   "required": ["version"],
@@ -66,12 +66,18 @@
         "required": ["key", "grade"],
         "properties": {
           "key": {"$ref": "#/definitions/key"},
-          "grade": {"$ref": "#/definitions/grade"}
+          "grade": {"$ref": "#/definitions/grade"},
+          "effect": {"type": "string", "minLength": 1, "description": "Optional experimental effect for this module. Requires in-person work."}
         }
       }
     },
+    "currentPins": {
+      "description": "Existing pins by engineer. Available now, and replaceable when setting up a new pin plan.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/definitions/key"}
+    },
     "keepPins": {
-      "description": "Map each engineer's name to the blueprint that must remain pinned there.",
+      "description": "Existing pins by engineer that must also stay in the recommended plan.",
       "type": "object",
       "additionalProperties": {"$ref": "#/definitions/key"}
     },
