@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Elite Dangerous ship blueprint pinning plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "allOf": [
+    {
+      "anyOf": [
+        {"required": ["targets"]},
+        {"required": ["goals"]},
+        {"required": ["shipID"]},
+        {"$ref": "#/definitions/useFleet"}
+      ]
+    },
+    {
+      "if": {"anyOf": [{"$ref": "#/definitions/useFleet"}, {"required": ["shipID"]}]},
+      "then": {"required": ["journal"]}
+    },
+    {"not": {"allOf": [{"$ref": "#/definitions/useFleet"}, {"required": ["shipID"]}]}}
+  ],
+  "definitions": {
+    "useFleet": {"required": ["fleet"], "properties": {"fleet": {"const": true}}},
+    "grade": {"type": "integer", "minimum": 1, "maximum": 5},
+    "path": {"type": "string", "minLength": 1},
+    "key": {"type": "string", "pattern": "^[^: ]+:[^: ]+$"}
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"const": 1},
+    "catalog": {
+      "description": "Optional replacement for the embedded blueprint rules or a Coriolis Data dist/index.json file.",
+      "allOf": [{"$ref": "#/definitions/path"}]
+    },
+    "engineers": {
+      "description": "Path to the list of workshops and their unlock requirements.",
+      "allOf": [{"$ref": "#/definitions/path"}]
+    },
+    "journal": {
+      "description": "Path to a Journal.*.log file or a directory of journals for one commander.",
+      "allOf": [{"$ref": "#/definitions/path"}]
+    },
+    "shipID": {
+      "description": "Use the latest fit of just this journal ship ID.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "fleet": {
+      "description": "Include the latest recorded loadout of each ship in the commander's fleet. Requires a journal file or directory.",
+      "type": "boolean",
+      "default": false
+    },
+    "targets": {
+      "description": "Paths to SLEF exports or Loadout events. Use - to read from standard input.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/path"}
+    },
+    "goals": {
+      "description": "Explicit blueprint requests in descending priority order. These take precedence over requests from ship loadouts.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "grade"],
+        "properties": {
+          "key": {"$ref": "#/definitions/key"},
+          "grade": {"$ref": "#/definitions/grade"}
+        }
+      }
+    },
+    "keepPins": {
+      "description": "Map each engineer's name to the blueprint that must remain pinned there.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/definitions/key"}
+    },
+    "grades": {
+      "description": "Override the target grade for a module group and blueprint across all ships.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/definitions/key"},
+      "additionalProperties": {"$ref": "#/definitions/grade"}
+    },
+    "assumeRanks": {
+      "description": "Set or override the commander's access rank for each named engineer. Zero means no access.",
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 5}
+    }
+  }
+}

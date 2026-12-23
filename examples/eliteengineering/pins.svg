@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="258" viewBox="0 0 872 258"
+     role="img" aria-labelledby="title description">
+  <title id="title">One pin per engineer</title>
+  <desc id="description">With the Colonia engineers locked, only Lori Jameson can pin either of the
+    two grade 4 blueprints. Lower the Lightweight Life Support goal to grade 3 and Bill Turner can
+    pin it, leaving Lori free to pin grade 4 Scoop Rate Enhanced for the Fuel Scoop.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #f0f6ff; font-size: 15px; font-weight: 700 }
+    .headline { font-size: 20px }
+    .caption { font-size: 18px }
+    .detail { fill: #b6cadd; font-size: 14px; font-weight: 400 }
+    .label { font-size: 14px }
+    .amber { fill: #ffc078 }
+    .teal { fill: #6cf1d1 }
+    .muted { fill: #99aec3 }
+    .goal { fill: #182b41; stroke: #344b63 }
+    .limit { fill: #2b425b }
+    .conflict { fill: #2b2525; stroke: #dc9856 }
+    .assigned { fill: #102f35; stroke: #45bba5 }
+    .line { fill: none; stroke-width: 2.5 }
+  </style>
+
+  <rect width="872" height="258" rx="14" fill="#0d1929"/>
+  <path d="M20 50h832M436 66v172" stroke="#30455b"/>
+  <g fill="none" stroke="#86c8f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 16h14M26 16v8l-5 5h18l-5-5v-8M30 29v8"/>
+  </g>
+  <text x="50" y="33" class="headline">One pin per engineer</text>
+  <g fill="none" stroke="#b6cadd" stroke-width="1.6">
+    <rect x="662" y="24" width="13" height="10" rx="2"/>
+    <path d="M665 24v-3a3.5 3.5 0 0 1 7 0v3"/>
+  </g>
+  <text x="852" y="31" text-anchor="end" class="detail">Colonia engineers locked</text>
+
+  <!-- Both requests compete for Lori's one slot. -->
+  <g transform="translate(20 0)">
+    <text y="84" class="caption">Two grade 4 requests</text>
+    <rect x="276" y="64" width="120" height="28" rx="14" fill="#352a23"/>
+    <path d="M292 83l6-11 6 11z" fill="none" stroke="#ffc078" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M298 76v3m0 1v1" stroke="#ffc078" stroke-width="1.4"/>
+    <text x="313" y="83" class="label amber">1 of 2 pins</text>
+
+    <rect x="0" y="105" width="196" height="58" rx="8" class="goal"/>
+    <text x="12" y="129">Life Support</text>
+    <text x="12" y="150" class="detail">Lightweight</text>
+    <rect x="149" y="113" width="36" height="22" rx="5" class="limit"/>
+    <text x="167" y="129" text-anchor="middle" class="label">G4</text>
+
+    <rect x="0" y="180" width="196" height="58" rx="8" class="goal"/>
+    <text x="12" y="204">Fuel Scoop</text>
+    <text x="12" y="225" class="detail">Scoop Rate Enhanced</text>
+    <rect x="149" y="188" width="36" height="22" rx="5" class="limit"/>
+    <text x="167" y="204" text-anchor="middle" class="label">G4</text>
+
+    <path d="M197 134h7c27 0 19 63 45 63h7M197 209h9c24 0 20 12 43 12h7"
+          class="line" stroke="#ffc078"/>
+    <path d="M254 192l9 5-9 5zM254 216l9 5-9 5z" class="amber"/>
+
+    <rect x="266" y="105" width="130" height="58" rx="8" fill="none" stroke="#536980" stroke-dasharray="4 4"/>
+    <text x="279" y="129" class="muted">Bill Turner</text>
+    <text x="279" y="150" class="detail muted">Up to G3</text>
+    <rect x="266" y="180" width="130" height="58" rx="8" class="conflict"/>
+    <text x="279" y="204">Lori Jameson</text>
+    <text x="279" y="225" class="detail amber">Up to G4</text>
+  </g>
+
+  <!-- Lowering just the first grade opens a second slot. -->
+  <g transform="translate(456 0)">
+    <text y="84" class="caption">Lower Life Support to G3</text>
+    <rect x="276" y="64" width="120" height="28" rx="14" fill="#113638"/>
+    <path d="M291 78l4 4 9-9" fill="none" stroke="#6cf1d1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="313" y="83" class="label teal">2 of 2 pins</text>
+
+    <rect x="0" y="105" width="196" height="58" rx="8" class="goal"/>
+    <text x="12" y="129">Life Support</text>
+    <text x="12" y="150" class="detail">Lightweight</text>
+    <rect x="149" y="113" width="36" height="22" rx="5" class="teal"/>
+    <text x="167" y="129" text-anchor="middle" class="label" style="fill:#0d2530">G3</text>
+
+    <rect x="0" y="180" width="196" height="58" rx="8" class="goal"/>
+    <text x="12" y="204">Fuel Scoop</text>
+    <text x="12" y="225" class="detail">Scoop Rate Enhanced</text>
+    <rect x="149" y="188" width="36" height="22" rx="5" class="limit"/>
+    <text x="167" y="204" text-anchor="middle" class="label">G4</text>
+
+    <path d="M197 134h59M197 209h59" class="line" stroke="#6cf1d1"/>
+    <path d="M254 129l9 5-9 5zM254 204l9 5-9 5z" class="teal"/>
+
+    <rect x="266" y="105" width="130" height="58" rx="8" class="assigned"/>
+    <text x="279" y="129">Bill Turner</text>
+    <text x="279" y="150" class="detail teal">Up to G3</text>
+    <rect x="266" y="180" width="130" height="58" rx="8" class="assigned"/>
+    <text x="279" y="204">Lori Jameson</text>
+    <text x="279" y="225" class="detail teal">Up to G4</text>
+  </g>
+</svg>

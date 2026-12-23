@@ -1,0 +1,11 @@
+{
+  "$schema": "../plan.schema.json",
+  "version": 1,
+  "journal": "fleet.jsonl",
+  "targets": ["caspian.slef.json"],
+  "keepPins": {"Felicity Farseer": "fsd:FSD_LongRange"},
+  "grades": {
+    "ls:LifeSupport_LightWeight": 3,
+    "fs:FuelScoop_ScoopRateEnhanced": 4
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../plan.schema.json",
+  "version": 1,
+  "assumeRanks": {"The Dweller": 0},
+  "goals": [
+    {"key": "fs:FuelScoop_ScoopRateEnhanced", "grade": 5},
+    {"key": "sg:ShieldGenerator_Reinforced", "grade": 5}
+  ]
+}
