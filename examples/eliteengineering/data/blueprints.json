@@ -1,0 +1,226 @@
+{
+  "symbols": {
+    "advmc": ["hpt_multicannon_fixed_small_advanced", "hpt_multicannon_fixed_medium_advanced"],
+    "am": ["int_repairer"],
+    "amr": ["hpt_dumbfiremissilerack_fixed_small_advanced", "hpt_dumbfiremissilerack_fixed_medium_advanced"],
+    "bl": ["hpt_beamlaser"],
+    "c": ["hpt_cannon"],
+    "cc": ["int_dronecontrol_collection"],
+    "ch": ["hpt_chafflauncher"],
+    "cs": ["hpt_cargoscanner"],
+    "csl": ["hpt_causticsinklauncher"],
+    "ec": ["hpt_electroniccountermeasure"],
+    "fc": ["hpt_slugshot"],
+    "fi": ["int_fsdinterdictor"],
+    "fs": ["int_fuelscoop"],
+    "fsd": ["int_hyperdrive"],
+    "fx": ["int_dronecontrol_fueltransfer"],
+    "hb": ["int_dronecontrol_resourcesiphon"],
+    "hr": ["int_hullreinforcement"],
+    "hs": ["hpt_heatsinklauncher"],
+    "kw": ["hpt_crimescanner"],
+    "ls": ["int_lifesupport"],
+    "mc": ["hpt_multicannon"],
+    "mr": ["hpt_drunkmissilerack", "hpt_dumbfiremissilerack", "hpt_basicmissilerack"],
+    "nl": ["hpt_minelauncher"],
+    "pa": ["hpt_plasmaaccelerator", "hpt_mkiiplasmashockautocannon"],
+    "pc": ["int_dronecontrol_prospector"],
+    "pd": ["int_powerdistributor"],
+    "pl": ["hpt_pulselaser"],
+    "po": ["hpt_plasmapointdefence"],
+    "pp": ["int_powerplant"],
+    "rf": ["int_refinery"],
+    "rg": ["hpt_railgun"],
+    "s": ["int_sensors"],
+    "sb": ["hpt_shieldbooster"],
+    "scb": ["int_shieldcellbank"],
+    "sg": ["int_shieldgenerator"],
+    "ss": ["int_detailedsurfacescanner"],
+    "t": ["int_engine", "int_mkiiagileboost_engine"],
+    "tp": ["hpt_advancedtorppylon"],
+    "ul": ["hpt_pulselaserburst"],
+    "ws": ["hpt_cloudscanner"]
+  },
+  "rules": [
+    {
+      "groups": ["advmc", "mc"],
+      "blueprints": ["MC_Overcharged", "Weapon_Efficient", "Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_RapidFire", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Marsha Hicks": 5, "Tod 'The Blaster' McQuinn": 5, "Zacariah Nemo": 3}
+    },
+    {
+      "groups": ["am"],
+      "blueprints": ["AFM_Shielded"],
+      "maxGrade": {"Bill Turner": 3, "Lori Jameson": 4, "Petra Olmanova": 5}
+    },
+    {
+      "groups": ["amr"],
+      "blueprints": ["Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_RapidFire", "Weapon_Sturdy"],
+      "maxGrade": {"Juri Ishmaak": 3, "Liz Ryder": 5}
+    },
+    {
+      "groups": ["bh"],
+      "blueprints": ["Armour_Advanced", "Armour_Explosive", "Armour_HeavyDuty", "Armour_Kinetic", "Armour_Thermic"],
+      "maxGrade": {"Liz Ryder": 1, "Petra Olmanova": 5, "Selene Jean": 5}
+    },
+    {
+      "groups": ["bl"],
+      "blueprints": ["Weapon_Efficient", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_Overcharged", "Weapon_PlasmaConversion", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Broo Tarquin": 5, "Mel Brandon": 5, "The Dweller": 3}
+    },
+    {
+      "groups": ["c"],
+      "blueprints": ["Weapon_Efficient", "Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_Overcharged", "Weapon_RapidFire", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Marsha Hicks": 5, "The Sarge": 5, "Tod 'The Blaster' McQuinn": 2}
+    },
+    {
+      "groups": ["cc", "fx", "hb", "pc"],
+      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded"],
+      "maxGrade": {"Marsha Hicks": 5, "Ram Tah": 4, "The Sarge": 5, "Tiana Fortune": 5}
+    },
+    {
+      "groups": ["ch"],
+      "blueprints": ["Misc_ChaffCapacity"],
+      "maxGrade": {"Petra Olmanova": 1, "Ram Tah": 1}
+    },
+    {
+      "groups": ["ch", "csl", "ec", "hs", "po"],
+      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded"],
+      "maxGrade": {"Petra Olmanova": 5, "Ram Tah": 5}
+    },
+    {
+      "groups": ["cs"],
+      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded", "Scanner_LongRange", "Scanner_WideAngle", "Sensor_FastScan"],
+      "maxGrade": {"Bill Turner": 5, "Etienne Dorn": 5, "Felicity Farseer": 3, "Hera Tani": 3, "Juri Ishmaak": 5, "Lei Cheung": 5, "Lori Jameson": 5, "Tiana Fortune": 5}
+    },
+    {
+      "groups": ["csl", "hs"],
+      "blueprints": ["Misc_HeatSinkCapacity"],
+      "maxGrade": {"Petra Olmanova": 1, "Ram Tah": 1}
+    },
+    {
+      "groups": ["fc"],
+      "blueprints": ["Weapon_DoubleShot", "Weapon_Efficient", "Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_Overcharged", "Weapon_RapidFire", "Weapon_Sturdy"],
+      "maxGrade": {"Marsha Hicks": 5, "Tod 'The Blaster' McQuinn": 3, "Zacariah Nemo": 5}
+    },
+    {
+      "groups": ["fi"],
+      "blueprints": ["FSDinterdictor_Expanded", "FSDinterdictor_LongRange"],
+      "maxGrade": {"Colonel Bris Dekker": 4, "Felicity Farseer": 1, "Mel Brandon": 5, "Tiana Fortune": 3}
+    },
+    {
+      "groups": ["fs"],
+      "blueprints": ["FuelScoop_ScoopRateEnhanced", "FuelScoop_Shielded"],
+      "maxGrade": {"Bill Turner": 3, "Lori Jameson": 4, "Marsha Hicks": 5}
+    },
+    {
+      "groups": ["fsd"],
+      "blueprints": ["FSD_FastBoot", "FSD_LongRange", "FSD_Shielded"],
+      "maxGrade": {"Chloe Sedesi": 3, "Colonel Bris Dekker": 3, "Elvira Martuuk": 5, "Felicity Farseer": 5, "Mel Brandon": 5, "Professor Palin": 3}
+    },
+    {
+      "groups": ["hr"],
+      "blueprints": ["HullReinforcement_Advanced", "HullReinforcement_Explosive", "HullReinforcement_HeavyDuty", "HullReinforcement_Kinetic", "HullReinforcement_Thermic"],
+      "maxGrade": {"Liz Ryder": 1, "Petra Olmanova": 5, "Selene Jean": 5}
+    },
+    {
+      "groups": ["kw", "ws"],
+      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded", "Scanner_LongRange", "Scanner_WideAngle", "Sensor_FastScan"],
+      "maxGrade": {"Bill Turner": 3, "Etienne Dorn": 5, "Juri Ishmaak": 3, "Lori Jameson": 3, "Tiana Fortune": 5}
+    },
+    {
+      "groups": ["ls"],
+      "blueprints": ["LifeSupport_LightWeight", "LifeSupport_Reinforced", "LifeSupport_Shielded"],
+      "maxGrade": {"Bill Turner": 3, "Etienne Dorn": 5, "Lori Jameson": 4}
+    },
+    {
+      "groups": ["mr"],
+      "blueprints": ["Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_RapidFire", "Weapon_Sturdy"],
+      "maxGrade": {"Juri Ishmaak": 3, "Liz Ryder": 5, "Petra Olmanova": 5}
+    },
+    {
+      "groups": ["nl"],
+      "blueprints": ["Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_RapidFire", "Weapon_Sturdy"],
+      "maxGrade": {"Juri Ishmaak": 5, "Liz Ryder": 3, "Petra Olmanova": 5}
+    },
+    {
+      "groups": ["pa"],
+      "blueprints": ["Weapon_Efficient", "Weapon_Focused", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_Overcharged", "Weapon_RapidFire", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Bill Turner": 5, "Etienne Dorn": 5, "Zacariah Nemo": 2}
+    },
+    {
+      "groups": ["pd"],
+      "blueprints": ["PowerDistributor_HighCapacity", "PowerDistributor_HighFrequency", "PowerDistributor_PriorityEngines", "PowerDistributor_PrioritySystems", "PowerDistributor_PriorityWeapons", "PowerDistributor_Shielded"],
+      "maxGrade": {"Etienne Dorn": 5, "Hera Tani": 3, "Marco Qwent": 3, "The Dweller": 5}
+    },
+    {
+      "groups": ["pl"],
+      "blueprints": ["Weapon_Efficient", "Weapon_Focused", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_Overcharged", "Weapon_RapidFire", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Broo Tarquin": 5, "Mel Brandon": 5, "The Dweller": 4}
+    },
+    {
+      "groups": ["pl"],
+      "blueprints": ["Weapon_PlasmaConversion"],
+      "maxGrade": {"Broo Tarquin": 5, "Mel Brandon": 5, "The Dweller": 3}
+    },
+    {
+      "groups": ["po"],
+      "blueprints": ["Misc_PointDefenseCapacity"],
+      "maxGrade": {"Petra Olmanova": 1, "Ram Tah": 1}
+    },
+    {
+      "groups": ["pp"],
+      "blueprints": ["PowerPlant_Armoured", "PowerPlant_Boosted", "PowerPlant_Stealth"],
+      "maxGrade": {"Etienne Dorn": 5, "Felicity Farseer": 1, "Hera Tani": 5, "Marco Qwent": 4}
+    },
+    {
+      "groups": ["rf"],
+      "blueprints": ["Refineries_Shielded"],
+      "maxGrade": {"Bill Turner": 3, "Lori Jameson": 4, "Marsha Hicks": 5}
+    },
+    {
+      "groups": ["rg"],
+      "blueprints": ["Weapon_HighCapacity", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Etienne Dorn": 5, "The Sarge": 3, "Tod 'The Blaster' McQuinn": 5}
+    },
+    {
+      "groups": ["s"],
+      "blueprints": ["Sensor_LightWeight", "Sensor_LongRange", "Sensor_WideAngle"],
+      "maxGrade": {"Bill Turner": 5, "Etienne Dorn": 5, "Felicity Farseer": 3, "Hera Tani": 3, "Juri Ishmaak": 5, "Lei Cheung": 5, "Lori Jameson": 5, "Tiana Fortune": 5}
+    },
+    {
+      "groups": ["sb"],
+      "blueprints": ["ShieldBooster_Explosive", "ShieldBooster_HeavyDuty", "ShieldBooster_Kinetic", "ShieldBooster_Resistive", "ShieldBooster_Thermic"],
+      "maxGrade": {"Didi Vatermann": 5, "Felicity Farseer": 1, "Lei Cheung": 3, "Mel Brandon": 5}
+    },
+    {
+      "groups": ["scb"],
+      "blueprints": ["ShieldCellBank_Rapid", "ShieldCellBank_Specialised"],
+      "maxGrade": {"Elvira Martuuk": 1, "Lori Jameson": 3, "Mel Brandon": 4}
+    },
+    {
+      "groups": ["sg"],
+      "blueprints": ["ShieldGenerator_Kinetic", "ShieldGenerator_Optimised", "ShieldGenerator_Reinforced", "ShieldGenerator_Thermic"],
+      "maxGrade": {"Didi Vatermann": 3, "Elvira Martuuk": 3, "Lei Cheung": 5, "Mel Brandon": 5}
+    },
+    {
+      "groups": ["ss"],
+      "blueprints": ["Sensor_Expanded"],
+      "maxGrade": {"Bill Turner": 5, "Etienne Dorn": 5, "Felicity Farseer": 3, "Hera Tani": 5, "Juri Ishmaak": 5, "Lei Cheung": 5, "Lori Jameson": 5, "Tiana Fortune": 3}
+    },
+    {
+      "groups": ["t"],
+      "blueprints": ["Engine_Dirty", "Engine_Reinforced", "Engine_Tuned"],
+      "maxGrade": {"Chloe Sedesi": 5, "Elvira Martuuk": 2, "Felicity Farseer": 3, "Mel Brandon": 5, "Professor Palin": 5}
+    },
+    {
+      "groups": ["tp"],
+      "blueprints": ["Weapon_LightWeight", "Weapon_Sturdy"],
+      "maxGrade": {"Juri Ishmaak": 3, "Liz Ryder": 5, "Petra Olmanova": 5}
+    },
+    {
+      "groups": ["ul"],
+      "blueprints": ["Weapon_Efficient", "Weapon_Focused", "Weapon_LightWeight", "Weapon_LongRange", "Weapon_Overcharged", "Weapon_PlasmaConversion", "Weapon_RapidFire", "Weapon_ShortRange", "Weapon_Sturdy"],
+      "maxGrade": {"Broo Tarquin": 5, "Mel Brandon": 5, "The Dweller": 3}
+    }
+  ]
+}

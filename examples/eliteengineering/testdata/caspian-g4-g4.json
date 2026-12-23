@@ -1,0 +1,10 @@
+{
+  "$schema": "../plan.schema.json",
+  "version": 1,
+  "journal": "fleet.jsonl",
+  "targets": ["caspian.slef.json"],
+  "grades": {
+    "ls:LifeSupport_LightWeight": 4,
+    "fs:FuelScoop_ScoopRateEnhanced": 4
+  }
+}

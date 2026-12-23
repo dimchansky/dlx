@@ -1,0 +1,14 @@
+{
+  "$schema": "../plan.schema.json",
+  "version": 1,
+  "assumeRanks": {
+    "Bill Turner": 3,
+    "Lori Jameson": 4,
+    "Liz Ryder": 4,
+    "The Dweller": 4
+  },
+  "goals": [
+    {"key": "ls:LifeSupport_LightWeight", "grade": 4},
+    {"key": "fs:FuelScoop_ScoopRateEnhanced", "grade": 4}
+  ]
+}

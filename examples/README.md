@@ -20,6 +20,7 @@ The [dlx README](../README.md#example-programs) says what each example teaches.
 | Music | [twelvetone](twelvetone) | Use every interval once in a twelve-tone row |
 | Music | [vuza](vuza) | Fill a drum loop with copies of one rhythm |
 | Music | [bells](bells) | Ring every order of the bells once |
+| Computing and scheduling | [eliteengineering](eliteengineering) | Plan blueprint pins for one ship or a whole Elite Dangerous fleet |
 | Computing and scheduling | [crew](crew) | Choose crew duties for a day of flights |
 | Computing and scheduling | [instrselect](instrselect) | Choose machine instructions for an expression |
 | Computing and scheduling | [perfecthash](perfecthash) | Find a rule that gives each of Go's 25 keywords its own box in a table of exactly 25 boxes |

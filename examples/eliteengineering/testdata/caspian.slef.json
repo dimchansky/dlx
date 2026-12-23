@@ -1,0 +1,81 @@
+[
+  {
+    "header": {
+      "appName": "Coriolis",
+      "appVersion": "4.0"
+    },
+    "data": {
+      "Ship": "explorer_nx",
+      "Modules": [
+        {
+          "Slot": "Armour",
+          "Item": "explorer_nx_armour_grade1_default",
+          "Engineering": {
+            "BlueprintName": "Armour_HeavyDuty",
+            "Level": 5
+          }
+        },
+        {
+          "Slot": "PowerPlant",
+          "Item": "int_powerplant_size2_class5",
+          "Engineering": {
+            "BlueprintName": "PowerPlant_Boosted",
+            "Level": 5,
+            "ExperimentalEffect": "special_powerplant_lightweight"
+          }
+        },
+        {
+          "Slot": "MainEngines",
+          "Item": "int_engine_size6_class2",
+          "Engineering": {
+            "BlueprintName": "Engine_Tuned",
+            "Level": 1,
+            "ExperimentalEffect": "special_engine_lightweight"
+          }
+        },
+        {
+          "Slot": "FrameShiftDrive",
+          "Item": "int_hyperdrive_overcharge_size8_class5_overchargebooster_mkii",
+          "Engineering": {
+            "BlueprintName": "FSD_LongRange",
+            "Level": 5,
+            "ExperimentalEffect": "special_fsd_heavy"
+          }
+        },
+        {
+          "Slot": "LifeSupport",
+          "Item": "int_lifesupport_size5_class2",
+          "Engineering": {
+            "BlueprintName": "LifeSupport_LightWeight",
+            "Level": 5
+          }
+        },
+        {
+          "Slot": "PowerDistributor",
+          "Item": "int_powerdistributor_size4_class2",
+          "Engineering": {
+            "BlueprintName": "PowerDistributor_PriorityEngines",
+            "Level": 5,
+            "ExperimentalEffect": "special_powerdistributor_lightweight"
+          }
+        },
+        {
+          "Slot": "Radar",
+          "Item": "int_sensors_size8_class2",
+          "Engineering": {
+            "BlueprintName": "Sensor_LightWeight",
+            "Level": 5
+          }
+        },
+        {
+          "Slot": "Slot01_Size7",
+          "Item": "int_fuelscoop_size7_class5",
+          "Engineering": {
+            "BlueprintName": "FuelScoop_ScoopRateEnhanced",
+            "Level": 5
+          }
+        }
+      ]
+    }
+  }
+]

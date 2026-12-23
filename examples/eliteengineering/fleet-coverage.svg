@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="324" viewBox="0 0 900 324"
+     role="img" aria-labelledby="title description">
+  <title id="title">Blueprints covered by fleet and single-ship pin plans</title>
+  <desc id="description">At the ranks recorded on 26 May 2024, fleet pins cover 7 of Quaternion’s 14
+    blueprints and 11 of ROCINANTE’s 18. Optimizing each ship separately covers 12 blueprints on
+    each. Across all 15 ships, 17 pins cover 81 of 116 ship and blueprint pairs. Unlocking and
+    training four Colonia engineers raises coverage to 91 pairs with 21 pins.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #f0f6ff; font-weight: 700; font-size: 16px }
+    .heading { font-size: 21px }
+    .name { font-size: 18px }
+    .detail { fill: #b6cadd; font-weight: 400; font-size: 15px }
+    .value { font-size: 18px; text-anchor: end }
+    .fleet { fill: #ffc078 }
+    .solo { fill: #6cf1d1 }
+    .track { fill: #2b425b }
+    .rule { fill: none; stroke: #30455b }
+  </style>
+
+  <rect width="900" height="324" rx="14" fill="#0d1929"/>
+  <g fill="none" stroke="#86c8f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 18h14M30 18v8l-5 5h18l-5-5v-8M34 31v8"/>
+  </g>
+  <text x="54" y="35" class="heading">Blueprint coverage at recorded ranks</text>
+  <text x="876" y="34" class="detail" text-anchor="end">26 May 2024</text>
+  <path class="rule" d="M24 54h852M24 137h852"/>
+
+  <!-- Each track has one segment per distinct blueprint on this ship. -->
+  <g transform="translate(0 96)">
+    <text x="24" y="-4" class="name">Quaternion</text>
+    <text x="24" y="19" class="detail">Anaconda</text>
+    <text x="191" y="-10" class="fleet">Fleet plan</text>
+    <text x="191" y="20" class="solo">Ship only</text>
+    <rect x="290" y="-24" width="504" height="18" rx="4" class="track"/>
+    <rect x="290" y="6" width="504" height="18" rx="4" class="track"/>
+    <rect x="290" y="-24" width="252" height="18" rx="4" class="fleet"/>
+    <rect x="290" y="6" width="432" height="18" rx="4" class="solo"/>
+    <path d="M326-24v48M362-24v48M398-24v48M434-24v48M470-24v48M506-24v48M542-24v48M578-24v48M614-24v48M650-24v48M686-24v48M722-24v48M758-24v48" stroke="#0d1929" stroke-width="3"/>
+    <text x="876" y="-9" class="fleet value">7 / 14</text>
+    <text x="876" y="21" class="solo value">12 / 14</text>
+  </g>
+  <g transform="translate(0 179)">
+    <text x="24" y="-4" class="name">ROCINANTE</text>
+    <text x="24" y="19" class="detail">Federal Corvette</text>
+    <text x="191" y="-10" class="fleet">Fleet plan</text>
+    <text x="191" y="20" class="solo">Ship only</text>
+    <rect x="290" y="-24" width="504" height="18" rx="4" class="track"/>
+    <rect x="290" y="6" width="504" height="18" rx="4" class="track"/>
+    <rect x="290" y="-24" width="308" height="18" rx="4" class="fleet"/>
+    <rect x="290" y="6" width="336" height="18" rx="4" class="solo"/>
+    <path d="M318-24v48M346-24v48M374-24v48M402-24v48M430-24v48M458-24v48M486-24v48M514-24v48M542-24v48M570-24v48M598-24v48M626-24v48M654-24v48M682-24v48M710-24v48M738-24v48M766-24v48" stroke="#0d1929" stroke-width="3"/>
+    <text x="876" y="-9" class="fleet value">11 / 18</text>
+    <text x="876" y="21" class="solo value">12 / 18</text>
+  </g>
+
+  <rect x="16" y="222" width="868" height="86" rx="9" fill="#182b41"/>
+  <text x="33" y="258" class="name">Across all 15 ships</text>
+  <text x="33" y="282" class="detail">Ship–blueprint pairs</text>
+  <path d="M233 239v52" class="rule"/>
+  <text x="262" y="254" class="detail">Recorded ranks</text>
+  <text x="262" y="282" class="heading">81 / 116 <tspan class="detail"> · 17 pins</tspan></text>
+  <path d="M456 267h34m-8-8 8 8-8 8" stroke="#86c8f7" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="525" y="254" class="detail">4 Colonia engineers unlocked and trained</text>
+  <text x="525" y="282" class="heading">91 / 116 <tspan class="detail"> · 21 pins</tspan></text>
+</svg>
