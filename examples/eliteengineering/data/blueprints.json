@@ -73,7 +73,7 @@
       "maxGrade": {"Marsha Hicks": 5, "The Sarge": 5, "Tod 'The Blaster' McQuinn": 2}
     },
     {
-      "groups": ["cc", "fx", "hb", "pc"],
+      "groups": ["cc", "fx", "pc"],
       "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded"],
       "maxGrade": {"Marsha Hicks": 5, "Ram Tah": 4, "The Sarge": 5, "Tiana Fortune": 5}
     },
@@ -88,12 +88,12 @@
       "maxGrade": {"Petra Olmanova": 5, "Ram Tah": 5}
     },
     {
-      "groups": ["cs"],
+      "groups": ["cs", "kw", "ws"],
       "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded", "Scanner_LongRange", "Scanner_WideAngle", "Sensor_FastScan"],
-      "maxGrade": {"Bill Turner": 5, "Etienne Dorn": 5, "Felicity Farseer": 3, "Hera Tani": 3, "Juri Ishmaak": 5, "Lei Cheung": 5, "Lori Jameson": 5, "Tiana Fortune": 5}
+      "maxGrade": {"Bill Turner": 3, "Etienne Dorn": 5, "Juri Ishmaak": 3, "Lori Jameson": 3, "Tiana Fortune": 5}
     },
     {
-      "groups": ["csl", "hs"],
+      "groups": ["hs"],
       "blueprints": ["Misc_HeatSinkCapacity"],
       "maxGrade": {"Petra Olmanova": 1, "Ram Tah": 1}
     },
@@ -118,14 +118,14 @@
       "maxGrade": {"Chloe Sedesi": 3, "Colonel Bris Dekker": 3, "Elvira Martuuk": 5, "Felicity Farseer": 5, "Mel Brandon": 5, "Professor Palin": 3}
     },
     {
+      "groups": ["hb"],
+      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded"],
+      "maxGrade": {"Marsha Hicks": 5, "Ram Tah": 3, "The Sarge": 5, "Tiana Fortune": 5}
+    },
+    {
       "groups": ["hr"],
       "blueprints": ["HullReinforcement_Advanced", "HullReinforcement_Explosive", "HullReinforcement_HeavyDuty", "HullReinforcement_Kinetic", "HullReinforcement_Thermic"],
       "maxGrade": {"Liz Ryder": 1, "Petra Olmanova": 5, "Selene Jean": 5}
-    },
-    {
-      "groups": ["kw", "ws"],
-      "blueprints": ["Misc_LightWeight", "Misc_Reinforced", "Misc_Shielded", "Scanner_LongRange", "Scanner_WideAngle", "Sensor_FastScan"],
-      "maxGrade": {"Bill Turner": 3, "Etienne Dorn": 5, "Juri Ishmaak": 3, "Lori Jameson": 3, "Tiana Fortune": 5}
     },
     {
       "groups": ["ls"],

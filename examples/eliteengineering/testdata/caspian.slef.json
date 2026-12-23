@@ -12,7 +12,8 @@
           "Item": "explorer_nx_armour_grade1_default",
           "Engineering": {
             "BlueprintName": "Armour_HeavyDuty",
-            "Level": 5
+            "Level": 5,
+            "Quality": 1
           }
         },
         {
@@ -21,6 +22,7 @@
           "Engineering": {
             "BlueprintName": "PowerPlant_Boosted",
             "Level": 5,
+            "Quality": 1,
             "ExperimentalEffect": "special_powerplant_lightweight"
           }
         },
@@ -30,6 +32,7 @@
           "Engineering": {
             "BlueprintName": "Engine_Tuned",
             "Level": 1,
+            "Quality": 1,
             "ExperimentalEffect": "special_engine_lightweight"
           }
         },
@@ -39,6 +42,7 @@
           "Engineering": {
             "BlueprintName": "FSD_LongRange",
             "Level": 5,
+            "Quality": 1,
             "ExperimentalEffect": "special_fsd_heavy"
           }
         },
@@ -47,7 +51,8 @@
           "Item": "int_lifesupport_size5_class2",
           "Engineering": {
             "BlueprintName": "LifeSupport_LightWeight",
-            "Level": 5
+            "Level": 5,
+            "Quality": 1
           }
         },
         {
@@ -56,6 +61,7 @@
           "Engineering": {
             "BlueprintName": "PowerDistributor_PriorityEngines",
             "Level": 5,
+            "Quality": 1,
             "ExperimentalEffect": "special_powerdistributor_lightweight"
           }
         },
@@ -64,7 +70,8 @@
           "Item": "int_sensors_size8_class2",
           "Engineering": {
             "BlueprintName": "Sensor_LightWeight",
-            "Level": 5
+            "Level": 5,
+            "Quality": 1
           }
         },
         {
@@ -72,7 +79,8 @@
           "Item": "int_fuelscoop_size7_class5",
           "Engineering": {
             "BlueprintName": "FuelScoop_ScoopRateEnhanced",
-            "Level": 5
+            "Level": 5,
+            "Quality": 1
           }
         }
       ]

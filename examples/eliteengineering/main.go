@@ -1,4 +1,5 @@
-// Command eliteengineering plans pinned ship blueprints from local files.
+// Command eliteengineering plans blueprint pins, grade access, engineer
+// unlocks and workshop visits from local ship builds and player journals.
 package main
 
 import (
@@ -16,6 +17,11 @@ import (
 	"strings"
 )
 
+type request struct {
+	goal
+	Effect string
+}
+
 type plan struct {
 	ShipID                      *int
 	Fleet                       bool
@@ -23,7 +29,8 @@ type plan struct {
 	Version                     int
 	Catalog, Engineers, Journal string
 	Targets                     []string
-	Goals                       []goal
+	Goals                       []request
+	CurrentPins                 map[string]string
 	KeepPins                    map[string]string
 	Grades, AssumeRanks         map[string]int
 }
@@ -38,6 +45,7 @@ type report struct {
 	Effects                        []string
 	Current, Potential             result
 	Steps                          []string
+	Build                          buildReport
 }
 
 func loadPlan(file string) (plan, error) {
@@ -130,13 +138,31 @@ func (p plan) prepare(c catalog, in io.Reader) (report, error) {
 			r.Accessible++
 		}
 	}
-	for e, key := range p.KeepPins {
-		if ranks[e] < 1 || !contains(c.offers[key][1], e) {
-			return r, fmt.Errorf("cannot keep %q at %q: check access and blueprint", key, e)
+	pins := map[string]string{}
+	keep := map[string]string{}
+	for _, mapping := range []map[string]string{p.CurrentPins, p.KeepPins} {
+		for e, key := range mapping {
+			key = pinKey(key)
+			if ranks[e] < 1 || !contains(c.offers[key][1], e) {
+				return r, fmt.Errorf("invalid pin %q at %q: check access and blueprint", key, e)
+			}
+			if old := pins[e]; old != "" && old != key {
+				return r, fmt.Errorf("two different pins declared for %s", e)
+			}
+			pins[e] = key
 		}
 	}
-	goals := p.Goals
-	for _, file := range p.Targets {
+	for e := range p.KeepPins {
+		keep[e] = pins[e]
+	}
+	var goals []goal
+	var work []workItem
+	for i, req := range p.Goals {
+		req.Key = pinKey(req.Key)
+		goals = append(goals, req.goal)
+		work = append(work, workItem{goal: req.goal, ship: "Manual", slot: fmt.Sprintf("Request %d", i+1), effect: req.Effect})
+	}
+	for i, file := range p.Targets {
 		var raw []byte
 		var err error
 		if file == "-" {
@@ -147,16 +173,33 @@ func (p plan) prepare(c catalog, in io.Reader) (report, error) {
 		if err != nil {
 			return r, err
 		}
-		gs, effects, err := c.importTarget(raw)
+		gs, items, err := c.importTarget(raw)
 		if err != nil {
 			return r, fmt.Errorf("%s: %w", file, err)
 		}
 		goals = append(goals, gs...)
-		r.Effects = append(r.Effects, effects...)
+		for _, item := range items {
+			item.ship = fmt.Sprintf("Target %d.%s", i+1, item.ship)
+			work = append(work, item)
+		}
+	}
+	for _, item := range work {
+		if item.effect != "" {
+			r.Effects = append(r.Effects, item.ship+" / "+item.slot+" / "+item.effect)
+		}
 	}
 	explicit := len(goals)
 	if r.Fleet != nil {
 		goals = append(goals, r.Fleet.demand(c)...)
+		work = append(work, r.Fleet.work...)
+	}
+	grades := map[string]int{}
+	for raw, n := range p.Grades {
+		key := pinKey(raw)
+		if other, ok := grades[key]; ok && other != n {
+			return r, fmt.Errorf("conflicting grade overrides for %s", key)
+		}
+		grades[key] = n
 	}
 	byKey := map[string]int{}
 	for pos, g := range goals {
@@ -165,7 +208,7 @@ func (p plan) prepare(c catalog, in io.Reader) (report, error) {
 		}
 		if i, ok := byKey[g.Key]; ok {
 			if g.Grade > r.Goals[i].Grade {
-				if pos >= explicit && p.Grades[g.Key] == 0 {
+				if pos >= explicit && grades[g.Key] == 0 {
 					r.Fleet.Warnings = append(r.Fleet.Warnings, fmt.Sprintf("Fleet demand raises %s from G%d to G%d. Set grades in the plan to keep a lower grade.", g.Key, r.Goals[i].Grade, g.Grade))
 				}
 				r.Goals[i].Grade = g.Grade
@@ -181,7 +224,7 @@ func (p plan) prepare(c catalog, in io.Reader) (report, error) {
 		}
 		r.Fleet.Warnings = append(r.Fleet.Warnings, "No recognized engineered modules. Include more journals or add explicit targets.")
 	}
-	for key, n := range p.Grades {
+	for key, n := range grades {
 		i, ok := byKey[key]
 		if !ok {
 			return r, fmt.Errorf("grade override without a matching goal %q", key)
@@ -194,34 +237,51 @@ func (p plan) prepare(c catalog, in io.Reader) (report, error) {
 		}
 	}
 	const limit = 10000
-	s := planner{catalog: c, ranks: ranks, status: status, keep: p.KeepPins}
+	s := planner{catalog: c, ranks: ranks, status: status, keep: keep, pins: pins}
 	if !r.CatalogOnly {
 		r.Current = s.solve(r.Goals, false, limit, nil)
 	}
 	r.Potential = s.solve(r.Goals, true, limit, r.Current.ByKey)
-	if r.Fleet != nil {
-		r.Fleet.score(&r.Current)
-		r.Fleet.score(&r.Potential)
+	r.Steps = s.steps(r.Potential.Unlock)
+	for i, item := range work {
+		if grade := grades[item.Key]; grade > 0 {
+			work[i].Grade = grade
+		}
 	}
-	for _, n := range r.Potential.Unlock {
-		w := c.shops[n]
+	current := r.Current
+	if r.CatalogOnly {
+		current = r.Potential
+	}
+	r.Build = s.analyze(work, r.Goals, current, r.Potential)
+	if r.Fleet != nil {
+		r.Fleet.score(&r.Current, r.Build.PreparedNow.Remote, grades)
+		r.Fleet.score(&r.Potential, r.Build.PreparedFull.Remote, grades)
+	}
+	return r, nil
+}
+
+func (p planner) steps(unlock []string) []string {
+	var steps []string
+	referrals := p.referrals(true)
+	for _, n := range unlock {
+		w := p.catalog.shops[n]
 		via := ""
 		if w.Requires != "" {
 			via = " · via " + w.Requires
 		}
-		if status[n] == "Invited" {
+		if p.status[n] == "Invited" {
 			via = " · already invited"
 			if w.Donation != "" {
 				w.Access = w.Donation
 			}
-		} else if status[n] == "Known" {
+		} else if p.status[n] == "Known" {
 			via = " · already known"
-		} else if w.Requires != "" {
+		} else if referrals[n] != "" {
 			via += " (build reputation to get the referral)"
 		}
-		r.Steps = append(r.Steps, n+" · "+w.location()+via+" · "+w.Access+" "+w.URL)
+		steps = append(steps, n+" · "+w.location()+via+" · "+w.Access+" "+w.URL)
 	}
-	return r, nil
+	return steps
 }
 
 func formatReport(r report) string {
@@ -253,9 +313,10 @@ func formatReport(r report) string {
 		}
 	}
 	fmt.Fprintln(&b, "Only explicitly protected pins are reserved. Other slots may be reassigned.")
+	writeBuildSummary(&b, r)
 	if f := r.Fleet; f != nil {
 		fmt.Fprintf(&b, "\nLast StoredShips %s · %d/%d ships with fits · %d module records · %d/%d engineering records used\n", f.InventoryUTC, f.Fitted, len(f.Ships), f.Modules, f.Matched, f.Engineered)
-		fmt.Fprintln(&b, "Blueprints covered by the selected pins")
+		fmt.Fprintln(&b, "Blueprints covered by proposed and retained pins at each ship's requested grades")
 		fmt.Fprintf(&b, " %-6s %-21s %-21s %7s %9s  %s\n", "ShipID", "Ship name", "Ship type", "Now", "Future", "Last loadout (UTC)")
 		for _, ship := range f.Ships {
 			coverage := func(s result) string {
@@ -274,36 +335,9 @@ func formatReport(r report) string {
 			fmt.Fprintf(&b, " Ships %2d · Modules %2d · %s G%d · IDs %v\n", len(u.Ships), u.Modules, u.Key, u.Grade, u.Ships)
 		}
 	}
-	show := func(title string, s result) {
-		fmt.Fprintf(&b, "\n%s · %d/%d · assignments for selected goals: %d\n", title, len(s.Pins), len(r.Goals), s.Alternatives)
-		if r.Fleet != nil {
-			covered, total := s.CoveredFleetPairs, s.TotalFleetPairs
-			fmt.Fprintf(&b, " Fleet ship/recipe pairs covered at requested grades: %d/%d\n", covered, total)
-		}
-		if s.Truncated {
-			fmt.Fprintln(&b, "Assignment limit reached. The request count is exact. Further assignments may improve the ranking.")
-		}
-		for _, p := range s.Pins {
-			fmt.Fprintln(&b, " +", p)
-		}
-		for _, p := range s.Missing {
-			fmt.Fprintln(&b, " –", p)
-		}
-	}
-	if r.CatalogOnly {
-		show("All workshops", r.Potential)
-	} else {
-		show("Current access", r.Current)
-		show("After unlocks and training", r.Potential)
-	}
-	if len(r.Steps) > 0 {
-		fmt.Fprintln(&b, "\nUnlock requirements in dependency order. Plan travel separately.")
-	}
-	for _, s := range r.Steps {
-		fmt.Fprintln(&b, " •", s)
-	}
-	for _, s := range r.Potential.Train {
-		fmt.Fprintln(&b, " Access needed:", s)
+	writePins(&b, r)
+	if len(r.Steps)+len(r.Potential.Train) > 0 {
+		writePinAccess(&b, r)
 	}
 	if len(r.Effects) > 0 {
 		fmt.Fprintln(&b, "\nExperimental effects on explicit targets (in-person work)")
@@ -362,6 +396,7 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 	dump := f.Bool("list", false, "list supported goal keys and grades")
 	directory := f.Bool("engineers", false, "list workshop systems by straight-line distance from Sol")
 	machine := f.Bool("json", false, "write plan results as JSON")
+	view := f.String("view", "summary", "report to show: summary, pins, grades, unlocks, visits or all")
 	if err := f.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -373,6 +408,11 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return 2
 	}
 	fail := func(err error) int { _, _ = fmt.Fprintln(errOut, "eliteengineering:", err); return 1 }
+	switch *view {
+	case "summary", "pins", "grades", "unlocks", "visits", "all":
+	default:
+		return fail(fmt.Errorf("unknown view %q", *view))
+	}
 	var p plan
 	if f.NArg() == 1 {
 		var err error
@@ -441,6 +481,9 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return 0
 	}
 	if f.NArg() == 0 && p.Journal == "" && !p.Fleet && p.ShipID == nil && len(p.Targets) == 0 {
+		if *view != "summary" {
+			return fail(fmt.Errorf("choose a journal, target or plan with -view"))
+		}
 		if err := demo(c, out, *machine); err != nil {
 			return fail(err)
 		}
@@ -457,7 +500,7 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 			return fail(err)
 		}
 	} else {
-		if _, err := io.WriteString(out, formatReport(r)); err != nil {
+		if _, err := io.WriteString(out, reportView(r, *view)); err != nil {
 			return fail(err)
 		}
 	}

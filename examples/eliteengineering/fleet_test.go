@@ -70,7 +70,7 @@ func TestFleetDemand(t *testing.T) {
 	}
 	p := planner{catalog: c, ranks: map[string]int{"A": 5}}
 	s := p.solve(goals, false, 10, nil)
-	f.score(&s)
+	f.score(&s, p.prepared(f.work, goals, s, false).Remote, nil)
 	if s.CoveredFleetPairs != 2 || s.TotalFleetPairs != 3 || s.CoveredByShip[1] != 1 || s.CoveredByShip[2] != 1 || f.Ships[0].Recipes != 2 {
 		t.Fatal(s)
 	}

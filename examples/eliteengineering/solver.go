@@ -21,9 +21,9 @@ type result struct {
 }
 
 type planner struct {
-	catalog      catalog
-	ranks        map[string]int
-	status, keep map[string]string
+	catalog            catalog
+	ranks              map[string]int
+	status, keep, pins map[string]string
 }
 
 // An existing pin occupies the engineer's only slot, including when its
@@ -135,6 +135,11 @@ func (p planner) explain(g goal, future bool, eligible []string) string {
 	return reason
 }
 
+// Unlocking an engineer already supplies G1.
+func (p planner) needsTraining(e string, grade int) bool {
+	return grade > 1 && p.ranks[e] < grade
+}
+
 func (p planner) solve(goals []goal, future bool, limit int, previous map[string]string) result {
 	var selected []goal
 	var opts [][]string
@@ -152,8 +157,8 @@ func (p planner) solve(goals []goal, future bool, limit int, previous map[string
 		opts = candidate
 	}
 	var best []string
-	// If today's assignment still covers all selected goals, its cost
-	// is zero. Keep it even if DLX reaches the limit before visiting it.
+	// Keep a usable recommendation even when DLX hits the limit first.
+	// With no such recommendation, try the installed pins in either mode.
 	if len(previous) == len(selected) {
 		for i, g := range selected {
 			e := previous[g.Key]
@@ -164,7 +169,32 @@ func (p planner) solve(goals []goal, future bool, limit int, previous map[string
 			best = append(best, e)
 		}
 	}
-	bestTrains, bestChanges := 0, 0
+	if best == nil && len(p.pins) > 0 {
+		for _, g := range selected {
+			e := p.remoteProvider(g)
+			if e == "" {
+				best = nil
+				break
+			}
+			best = append(best, e)
+		}
+	}
+	score := func(names []string) (trains, changes, reused int) {
+		for i, e := range names {
+			g := selected[i]
+			if p.needsTraining(e, g.Grade) {
+				trains++
+			}
+			if old := previous[g.Key]; old != "" && old != e {
+				changes++
+			}
+			if p.pins[e] == g.Key {
+				reused++
+			}
+		}
+		return trains, changes, reused
+	}
+	bestTrains, bestChanges, bestReused := score(best)
 	covers(p.catalog, opts, func(chosen []string) bool {
 		if res.Alternatives >= limit {
 			res.Truncated = true
@@ -172,20 +202,16 @@ func (p planner) solve(goals []goal, future bool, limit int, previous map[string
 		}
 		res.Alternatives++
 		unlock := p.prerequisites(chosen)
-		trains, changes := 0, 0
-		for i, e := range chosen {
-			if old := previous[selected[i].Key]; old != "" && old != e {
-				changes++
-			}
-			if p.ranks[e] < selected[i].Grade {
-				trains++
-			}
-		}
-		if best == nil || len(unlock) < len(res.Unlock) || len(unlock) == len(res.Unlock) && (trains < bestTrains || trains == bestTrains && changes < bestChanges) {
+		trains, changes, reused := score(chosen)
+		sameCost := len(unlock) == len(res.Unlock) && trains == bestTrains && changes == bestChanges
+		if best == nil || len(unlock) < len(res.Unlock) ||
+			len(unlock) == len(res.Unlock) && (trains < bestTrains || trains == bestTrains && changes < bestChanges) ||
+			sameCost && reused > bestReused {
 			best = chosen
 			res.Unlock = unlock
 			bestTrains = trains
 			bestChanges = changes
+			bestReused = reused
 		}
 		return false
 	})
@@ -201,7 +227,7 @@ func (p planner) solve(goals []goal, future bool, limit int, previous map[string
 			marker += " · " + where
 		}
 		res.Pins = append(res.Pins, fmt.Sprintf("%s G%d → %s%s", g.Key, g.Grade, e, marker))
-		if p.ranks[e] < g.Grade {
+		if p.needsTraining(e, g.Grade) {
 			res.Train = append(res.Train, fmt.Sprintf("%s → G%d", e, g.Grade))
 		}
 	}

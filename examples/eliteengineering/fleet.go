@@ -48,12 +48,21 @@ type vessel struct {
 	changed                               string
 }
 
+func (s *vessel) label() string {
+	name := s.Name
+	if name == "" {
+		name = s.Ship
+	}
+	return fmt.Sprintf("#%d %s", s.ShipID, name)
+}
+
 type fleetReport struct {
 	InventoryUTC                         string
 	Ships                                []*vessel
 	Fitted, Modules, Engineered, Matched int
 	Warnings                             []string
 	Usage                                []usage
+	work                                 []workItem
 }
 
 type usage struct {
@@ -201,6 +210,7 @@ func (r *fleetReport) demand(c catalog) []goal {
 	for _, ship := range r.Ships {
 		ship.Modules = len(ship.fit.Modules)
 		r.Modules += ship.Modules
+		label := ship.label()
 		for _, mod := range ship.fit.Modules {
 			if mod.Engineering == nil {
 				continue
@@ -214,6 +224,7 @@ func (r *fleetReport) demand(c catalog) []goal {
 			}
 			r.Matched++
 			ship.Matched++
+			r.work = append(r.work, workItem{goal: g, ship: label, slot: mod.Slot, effect: mod.Engineering.ExperimentalEffect})
 			u := usageByKey[g.Key]
 			if u == nil {
 				u = &usage{Key: g.Key}
@@ -249,20 +260,39 @@ func (r *fleetReport) demand(c catalog) []goal {
 	return goals
 }
 
-func (r *fleetReport) score(plan *result) {
+// A retained pin can cover a ship even when the joint goal needs a higher
+// grade. Count the pair only if every copy gets its requested grade remotely.
+func (r *fleetReport) score(plan *result, remote []action, grades map[string]int) {
+	type job struct {
+		ship, slot string
+		goal
+	}
+	served := make(map[job]int, len(remote))
+	for _, a := range remote {
+		served[job{a.Ship, a.Slot, goal{a.Key, a.Grade}}]++
+	}
+	missing := map[string]map[string]bool{}
+	for _, item := range r.work {
+		if grade := grades[item.Key]; grade > 0 {
+			item.Grade = grade
+		}
+		want := job{item.ship, item.slot, item.goal}
+		if served[want] > 0 {
+			served[want]--
+			continue
+		}
+		if missing[item.ship] == nil {
+			missing[item.ship] = map[string]bool{}
+		}
+		missing[item.ship][item.Key] = true
+	}
 	plan.CoveredByShip = make(map[int]int, len(r.Ships))
 	plan.TotalFleetPairs, plan.CoveredFleetPairs = 0, 0
 	for _, s := range r.Ships {
-		plan.CoveredByShip[s.ShipID] = 0
-	}
-	for _, u := range r.Usage {
-		plan.TotalFleetPairs += len(u.Ships)
-		if plan.ByKey[u.Key] != "" {
-			plan.CoveredFleetPairs += len(u.Ships)
-			for _, id := range u.Ships {
-				plan.CoveredByShip[id]++
-			}
-		}
+		covered := s.Recipes - len(missing[s.label()])
+		plan.CoveredByShip[s.ShipID] = covered
+		plan.TotalFleetPairs += s.Recipes
+		plan.CoveredFleetPairs += covered
 	}
 }
 

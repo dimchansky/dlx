@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"reflect"
 	"sort"
 	"strings"
 )
@@ -37,6 +38,20 @@ type catalog struct {
 	groups map[string]string           // SLEF item symbol -> Coriolis module group
 	offers map[string]map[int][]string // module group:blueprint -> grade -> names
 	keys   map[string]string
+}
+
+// Heat sink and caustic sink launchers share the Ammo Capacity pin.
+// Keep their other recipes separate. Older plans may use either key.
+const (
+	sinkCapacity    = "hs:Misc_HeatSinkCapacity"
+	causticCapacity = "csl:Misc_HeatSinkCapacity"
+)
+
+func pinKey(key string) string {
+	if key == causticCapacity {
+		return sinkCapacity
+	}
+	return key
 }
 
 func engineerName(s string) string {
@@ -102,6 +117,19 @@ func loadCatalog(file, roster string) (catalog, error) {
 				}
 			}
 		}
+	}
+	// Older catalogs and Coriolis exports can list the same pin twice.
+	// Both lists have been sorted and validated above.
+	if alias := c.offers[causticCapacity]; alias != nil {
+		if primary := c.offers[sinkCapacity]; primary != nil && !reflect.DeepEqual(primary, alias) {
+			return c, fmt.Errorf("conflicting grade limits for shared pin %s and %s", sinkCapacity, causticCapacity)
+		}
+		c.offers[sinkCapacity] = alias
+		delete(c.offers, causticCapacity)
+		c.keys[strings.ToLower(sinkCapacity)] = sinkCapacity
+	}
+	if c.offers[sinkCapacity] != nil {
+		c.keys[strings.ToLower(causticCapacity)] = sinkCapacity
 	}
 	if len(c.offers) == 0 || len(c.groups) == 0 {
 		return c, fmt.Errorf("expected a blueprint catalog or Coriolis Data dist/index.json")
@@ -234,6 +262,13 @@ type goal struct {
 	Grade int
 }
 
+// A workItem preserves one module slot. Experimental effects matter only
+// when reproducing a build and never consume a blueprint pin.
+type workItem struct {
+	goal
+	ship, slot, effect string
+}
+
 type loadout struct {
 	Ship    string
 	Modules []module
@@ -291,7 +326,7 @@ func (c catalog) moduleGoal(mod module) (goal, error) {
 	return goal{key, e.Level}, nil
 }
 
-func (c catalog) importTarget(data []byte) ([]goal, []string, error) {
+func (c catalog) importTarget(data []byte) ([]goal, []workItem, error) {
 	data = stripBOM(data)
 	var ships []struct{ Data loadout }
 	if bytes.HasPrefix(bytes.TrimSpace(data), []byte("[")) {
@@ -306,15 +341,16 @@ func (c catalog) importTarget(data []byte) ([]goal, []string, error) {
 		ships = append(ships, struct{ Data loadout }{single})
 	}
 	var goals []goal
-	var effects []string
+	var work []workItem
 	if len(ships) == 0 {
 		return nil, nil, fmt.Errorf("empty SLEF")
 	}
-	for _, entry := range ships {
+	for i, entry := range ships {
 		ship := entry.Data
 		if ship.Ship == "" || len(ship.Modules) == 0 {
 			return nil, nil, fmt.Errorf("expected SLEF array or Loadout with Ship and Modules, use Export → SLEF")
 		}
+		label := fmt.Sprintf("%d · %s", i+1, ship.Ship)
 		for _, mod := range ship.Modules {
 			e := mod.Engineering
 			if e == nil {
@@ -325,10 +361,8 @@ func (c catalog) importTarget(data []byte) ([]goal, []string, error) {
 				return nil, nil, fmt.Errorf("%s %s: %w", ship.Ship, mod.Slot, err)
 			}
 			goals = append(goals, g)
-			if e.ExperimentalEffect != "" {
-				effects = append(effects, ship.Ship+" / "+mod.Slot+" / "+e.ExperimentalEffect)
-			}
+			work = append(work, workItem{goal: g, ship: label, slot: mod.Slot, effect: e.ExperimentalEffect})
 		}
 	}
-	return goals, effects, nil
+	return goals, work, nil
 }

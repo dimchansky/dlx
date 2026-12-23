@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="526" viewBox="0 0 960 526"
+     role="img" aria-labelledby="title description">
+  <title id="title">Caspian Explorer workshop assignments for the complete build</title>
+  <desc id="description">With no pins, visit Jean, Farseer, Dorn and Hicks. With the 17 fleet pins,
+    visit Palin, Dorn and Hicks. With all eight design pins, Qwent and Palin can add the four effects.
+    Pin setup is excluded from all three workshop counts.</desc>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:#eff6ff}
+    .title {font-size:22px;font-weight:bold}
+    .small {fill:#b6cadd;font-size:15px}
+    .label {font-weight:bold}
+    .count {font-size:23px;font-weight:bold;fill:#ffc078}
+    .remote {fill:#6cf1d1}
+    .effect {fill:#ffc078}
+    .line {stroke:#30455b;fill:none}
+  </style>
+  <rect width="960" height="526" rx="14" fill="#0d1929"/>
+  <text x="24" y="36" class="title">Caspian Explorer</text>
+  <text x="936" y="35" class="small" text-anchor="end">Full target grades  ·  Pin setup excluded</text>
+  <rect x="16" y="56" width="928" height="100" rx="9" fill="#182b41"/>
+  <path class="line" d="M259 70v72M494 70v72M729 70v72"/>
+  <g transform="translate(34 0)">
+    <text y="98" class="label">Module</text>
+    <text y="124" class="small">Experimental effect</text>
+  </g>
+  <g transform="translate(278 0)">
+    <text y="84" class="label">No pins</text>
+    <text y="114" class="count">4 workshops</text>
+    <text y="139" class="small">0 remote blueprints</text>
+  </g>
+  <g transform="translate(513 0)">
+    <text y="84" class="label">17 fleet pins</text>
+    <text y="114" class="count">3 workshops</text>
+    <text y="139" class="small">4 remote blueprints</text>
+  </g>
+  <g transform="translate(748 0)">
+    <text y="84" class="label">8 Caspian pins</text>
+    <text y="114" class="count">2 workshops</text>
+    <text y="139" class="small">8 remote blueprints</text>
+  </g>
+  <g fill="#132436">
+    <rect x="16" y="203" width="928" height="38" rx="4"/>
+    <rect x="16" y="279" width="928" height="38" rx="4"/>
+    <rect x="16" y="355" width="928" height="38" rx="4"/>
+    <rect x="16" y="431" width="928" height="38" rx="4"/>
+  </g>
+  <path class="line" d="M259 165v304M494 165v304M729 165v304M24 317h912M24 479h912"/>
+  <g transform="translate(34 0)">
+    <text y="190" class="label">Armour</text>
+    <text y="228" class="label">Sensors</text>
+    <text y="266" class="label">Life support</text>
+    <text y="304" class="label">Fuel scoop</text>
+    <text y="342" class="label">Thrusters</text>
+    <text y="380" class="label">FSD</text>
+    <text y="418" class="label">Power plant</text>
+    <text y="456" class="label">Distributor</text>
+    <g class="small" text-anchor="end" transform="translate(210 0)">
+      <text y="342" class="small">Stripped Down</text>
+      <text y="380" class="small">Mass Manager</text>
+      <text y="418" class="small">Stripped Down</text>
+      <text y="456" class="small">Stripped Down</text>
+    </g>
+  </g>
+  <g transform="translate(278 0)">
+    <text y="190">Selene Jean</text>
+    <text y="228">Etienne Dorn</text>
+    <text y="266">Etienne Dorn</text>
+    <text y="304">Marsha Hicks</text>
+    <text y="342">Felicity Farseer <tspan class="effect">+ effect</tspan></text>
+    <text y="380">Felicity Farseer <tspan class="effect">+ effect</tspan></text>
+    <text y="418">Etienne Dorn <tspan class="effect">+ effect</tspan></text>
+    <text y="456">Etienne Dorn <tspan class="effect">+ effect</tspan></text>
+  </g>
+  <g transform="translate(513 0)">
+    <text y="190" class="remote">Remote</text>
+    <text y="228" class="remote">Remote</text>
+    <text y="266">Etienne Dorn</text>
+    <text y="304">Marsha Hicks</text>
+    <text y="342">Professor Palin <tspan class="effect">+ effect</tspan></text>
+    <text y="380" class="remote">Remote <tspan class="effect">→ Palin</tspan></text>
+    <text y="418" class="remote">Remote <tspan class="effect">→ Dorn</tspan></text>
+    <text y="456">Etienne Dorn <tspan class="effect">+ effect</tspan></text>
+  </g>
+  <g transform="translate(748 0)">
+    <text y="190" class="remote">Remote</text>
+    <text y="228" class="remote">Remote</text>
+    <text y="266" class="remote">Remote</text>
+    <text y="304" class="remote">Remote</text>
+    <text y="342" class="remote">Remote <tspan class="effect">→ Palin</tspan></text>
+    <text y="380" class="remote">Remote <tspan class="effect">→ Palin</tspan></text>
+    <text y="418" class="remote">Remote <tspan class="effect">→ Qwent</tspan></text>
+    <text y="456" class="remote">Remote <tspan class="effect">→ Qwent</tspan></text>
+  </g>
+  <text x="34" y="507" class="small"><tspan class="effect">+ effect</tspan>   Apply both at the same workshop</text>
+  <text x="513" y="507" class="small"><tspan class="remote">Remote</tspan><tspan class="effect"> → engineer</tspan>   Visit only for the effect</text>
+</svg>

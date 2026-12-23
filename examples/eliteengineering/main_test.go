@@ -61,7 +61,7 @@ func TestEmbeddedCatalog(t *testing.T) {
 			t.Fatal(key)
 		}
 	}
-	if len(c.names) != 25 || len(providers) != 25 || len(c.offers) != 181 {
+	if len(c.names) != 25 || len(providers) != 25 || len(c.offers) != 180 {
 		t.Fatal(len(c.names), len(providers), len(c.offers))
 	}
 	if c.group("hpt_multicannon_fixed_medium_advanced") != "advmc" || c.group("hpt_multicannon_fixed_medium") != "mc" || c.group("int_hyperdrive_overcharge_size5_class5") != "fsd" {
@@ -104,13 +104,13 @@ func TestWorkshopDistances(t *testing.T) {
 func TestSingleShipAndFleet(t *testing.T) {
 	const archive = "testdata/fleet.jsonl"
 	all := invoke(t, "", "-journal", archive)
-	if all.Fleet == nil || len(all.Fleet.Ships) != 15 || all.Fleet.Fitted != 15 || all.Fleet.Matched != 155 || len(all.Goals) != 39 {
+	if all.Fleet == nil || len(all.Fleet.Ships) != 15 || all.Fleet.Fitted != 15 || all.Fleet.Matched != 155 || len(all.Goals) != 38 {
 		t.Fatal("unexpected fleet or demand", all.Fleet)
 	}
-	if len(all.Current.Pins) != 17 || all.Current.Alternatives != 8 || all.Current.CoveredFleetPairs != 81 || all.Current.TotalFleetPairs != 116 {
+	if len(all.Current.Pins) != 17 || all.Current.Alternatives != 8 || all.Current.CoveredFleetPairs != 83 || all.Current.TotalFleetPairs != 116 {
 		t.Fatal(all.Current)
 	}
-	if len(all.Potential.Pins) != 21 || all.Potential.Alternatives != 128 || all.Potential.CoveredFleetPairs != 91 || all.Potential.TotalFleetPairs != 116 {
+	if len(all.Potential.Pins) != 21 || all.Potential.Alternatives != 128 || all.Potential.CoveredFleetPairs != 93 || all.Potential.TotalFleetPairs != 116 {
 		t.Fatal(all.Potential)
 	}
 
@@ -118,7 +118,7 @@ func TestSingleShipAndFleet(t *testing.T) {
 	if one.Fleet == nil || len(one.Fleet.Ships) != 1 || one.Fleet.Ships[0].ShipID != 8 || one.Fleet.Ships[0].Name != "Quaternion" {
 		t.Fatal(one.Fleet)
 	}
-	if all.Current.CoveredByShip[8] != 7 || all.Potential.CoveredByShip[8] != 8 || one.Fleet.Ships[0].Recipes != 14 {
+	if all.Current.CoveredByShip[8] != 8 || all.Potential.CoveredByShip[8] != 9 || one.Fleet.Ships[0].Recipes != 14 {
 		t.Fatal("unexpected fleet coverage for Quaternion", all.Current.CoveredByShip, all.Potential.CoveredByShip)
 	}
 	if len(one.Goals) != 14 || one.Current.CoveredFleetPairs != 12 || one.Potential.CoveredFleetPairs != 13 {
@@ -166,7 +166,7 @@ func TestFleetRaisesTargetGrade(t *testing.T) {
 	]}`
 	const scoop = "fs:FuelScoop_ScoopRateEnhanced"
 	mixed := invoke(t, target, "-target", "-", "-journal", "testdata/fleet.jsonl", "-fleet")
-	if mixed.Fleet == nil || len(mixed.Goals) != 40 || mixed.Goals[0].Grade != 4 || mixed.Current.ByKey[scoop] != "" ||
+	if mixed.Fleet == nil || len(mixed.Goals) != 39 || mixed.Goals[0].Grade != 4 || mixed.Current.ByKey[scoop] != "" ||
 		len(mixed.Fleet.Warnings) != 1 || !strings.Contains(mixed.Fleet.Warnings[0], "from G3 to G4") {
 		t.Fatal(mixed)
 	}
@@ -193,7 +193,7 @@ func TestFleetText(t *testing.T) {
 		t.Fatal(code, diag.String())
 	}
 	summary, _, found := strings.Cut(out.String(), "Last StoredShips")
-	if !found || !strings.Contains(summary, "17/39 blueprints · 81/116") || !strings.Contains(summary, "21/39 blueprints · 91/116") {
+	if !found || !strings.Contains(summary, "17/38 blueprints · 83/116") || !strings.Contains(summary, "21/38 blueprints · 93/116") {
 		t.Fatal("expected both fleet scores above the roster", summary)
 	}
 	for _, want := range []string{"#8", "Quaternion", "#32", "ROCINANTE", "Etienne Dorn", "already invited"} {
@@ -210,7 +210,7 @@ func TestCaspianTradeoffs(t *testing.T) {
 		t.Fatal(bothG4.Current)
 	}
 	mixed := invoke(t, "", "-fleet", "-target", "testdata/caspian.slef.json", "-journal", "testdata/fleet.jsonl")
-	if mixed.Current.CoveredFleetPairs != 74 || mixed.Potential.CoveredFleetPairs != 86 ||
+	if mixed.Current.CoveredFleetPairs != 76 || mixed.Potential.CoveredFleetPairs != 88 ||
 		mixed.Current.CoveredByShip[32] != 9 || mixed.Current.TotalFleetPairs != 116 {
 		t.Fatal("unexpected fleet coverage when prioritizing the Caspian", mixed.Current, mixed.Potential)
 	}

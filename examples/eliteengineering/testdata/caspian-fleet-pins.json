@@ -1,0 +1,27 @@
+{
+  "$schema": "../plan.schema.json",
+  "version": 1,
+  "journal": "fleet.jsonl",
+  "targets": [
+    "caspian.slef.json"
+  ],
+  "currentPins": {
+    "Bill Turner": "ss:Sensor_Expanded",
+    "Broo Tarquin": "bl:Weapon_LongRange",
+    "Didi Vatermann": "sb:ShieldBooster_HeavyDuty",
+    "Elvira Martuuk": "fsd:FSD_LongRange",
+    "Hera Tani": "pp:PowerPlant_Boosted",
+    "Juri Ishmaak": "s:Sensor_LongRange",
+    "Lei Cheung": "sg:ShieldGenerator_Reinforced",
+    "Liz Ryder": "amr:Weapon_LightWeight",
+    "Lori Jameson": "ls:LifeSupport_LightWeight",
+    "Professor Palin": "t:Engine_Dirty",
+    "Ram Tah": "hs:Misc_HeatSinkCapacity",
+    "Selene Jean": "bh:Armour_HeavyDuty",
+    "The Dweller": "pd:PowerDistributor_HighFrequency",
+    "The Sarge": "cc:Misc_LightWeight",
+    "Tiana Fortune": "s:Sensor_LightWeight",
+    "Tod 'The Blaster' McQuinn": "mc:MC_Overcharged",
+    "Zacariah Nemo": "fc:Weapon_DoubleShot"
+  }
+}

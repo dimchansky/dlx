@@ -104,11 +104,17 @@ func TestImport(t *testing.T) {
 	c.keys = map[string]string{"s:sensor_lightweight": "s:Sensor_LightWeight"}
 	c.offers["s:Sensor_LightWeight"] = map[int][]string{5: {"A"}}
 	data := `{"Ship":"test","Modules":[{"Slot":"Radar","Item":"X","Engineering":{"BlueprintName":"Sensor_LightWeight","Level":5,"ExperimentalEffect":"example"}}]}`
-	for _, raw := range []string{data, `[{"data":` + data + `}]`} {
-		gs, effects, err := c.importTarget([]byte(raw))
-		if err != nil || len(effects) != 1 || !reflect.DeepEqual(gs, []goal{{"s:Sensor_LightWeight", 5}}) {
-			t.Fatal(gs, effects, err)
-		}
+	plain := `{"Ship":"test","Modules":[{"Slot":"Radar","Item":"X","Engineering":{"BlueprintName":"Sensor_LightWeight","Level":5}}]}`
+	g := goal{"s:Sensor_LightWeight", 5}
+	first := workItem{goal: g, ship: "1 · test", slot: "Radar", effect: "example"}
+	second := workItem{goal: g, ship: "2 · test", slot: "Radar"}
+	gs, work, err := c.importTarget([]byte(data))
+	if err != nil || !reflect.DeepEqual(gs, []goal{g}) || !reflect.DeepEqual(work, []workItem{first}) {
+		t.Fatal(gs, work, err)
+	}
+	gs, work, err = c.importTarget([]byte(`[{"data":` + data + `},{"data":` + plain + `}]`))
+	if err != nil || !reflect.DeepEqual(gs, []goal{g, g}) || !reflect.DeepEqual(work, []workItem{first, second}) {
+		t.Fatal(gs, work, err)
 	}
 	if _, _, err := c.importTarget([]byte(`{"other":true}`)); err == nil {
 		t.Fatal("unexpected format accepted")
